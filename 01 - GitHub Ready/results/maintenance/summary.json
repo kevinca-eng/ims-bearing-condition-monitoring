@@ -1,0 +1,167 @@
+{
+  "scenario": {
+    "l10_hours": 8000.0,
+    "weibull_shape": 1.5,
+    "planned_stop_h": 2.0,
+    "unplanned_stop_h": 16.0,
+    "downtime_cost_per_h": 2000.0,
+    "planned_job_cost": 1500.0,
+    "unplanned_job_cost": 6000.0,
+    "monitoring_cost_per_year": 1000.0,
+    "false_alarm_cost": 500.0,
+    "false_alarms_per_year": 0.5,
+    "lead_time_min_h": 41.7,
+    "lead_time_max_h": 74.5,
+    "detection_probability": 0.75,
+    "response_time_h": 24.0
+  },
+  "simulation": {
+    "cycles": 400000,
+    "seed": 0,
+    "time_unit": "running hours"
+  },
+  "derived": {
+    "weibull_scale_h": 35862,
+    "mean_life_h": 32375,
+    "planned_replacement_total": 5500.0,
+    "unplanned_failure_total": 38000.0,
+    "best_fixed_interval_h": 18290
+  },
+  "measured_lead_times_h": [
+    74.5,
+    41.7,
+    53.0
+  ],
+  "policies": [
+    {
+      "policy": "run_to_failure",
+      "cost_per_year": 10280.886595371736,
+      "cost_per_year_se": 11.066737394524562,
+      "downtime_h_per_year": 4.328794355945995,
+      "availability": 0.9995058453931569,
+      "unplanned_stops_per_year": 0.27054964724662467,
+      "planned_stops_per_year": 0.0,
+      "share_of_failures_prevented": 0.0,
+      "mean_life_used_h": 32362.530481005047
+    },
+    {
+      "policy": "fixed_interval",
+      "cost_per_year": 8517.991527685117,
+      "cost_per_year_se": 16.257080181792226,
+      "downtime_h_per_year": 3.4658690709241244,
+      "availability": 0.999604352845785,
+      "unplanned_stops_per_year": 0.16885806955937077,
+      "planned_stops_per_year": 0.3820699789870962,
+      "share_of_failures_prevented": 0.6935025,
+      "mean_life_used_h": 15894.15197507506,
+      "interval_h": 18289.769746595615
+    },
+    {
+      "policy": "condition_based",
+      "cost_per_year": 4945.144646669662,
+      "cost_per_year_se": 7.231345462593976,
+      "downtime_h_per_year": 1.4917480310705973,
+      "availability": 0.9998297091288733,
+      "unplanned_stops_per_year": 0.06786040646241356,
+      "planned_stops_per_year": 0.20299076383599018,
+      "share_of_failures_prevented": 0.749455,
+      "mean_life_used_h": 32336.977692654804
+    }
+  ],
+  "check_closed_form": {
+    "run_to_failure": 10277,
+    "fixed_interval": 8491
+  },
+  "break_even": {
+    "response_time_h_vs_fixed_interval": 59.48968116706232,
+    "response_time_h_vs_run_to_failure": 68.28192501612385,
+    "detection_probability_vs_fixed_interval": 0.3436104362823051,
+    "detection_probability_vs_run_to_failure": 0.1430251934376088
+  },
+  "robustness": [
+    {
+      "scenario": "base case",
+      "run_to_failure": 10281,
+      "fixed_interval": 8518,
+      "condition_based": 4945,
+      "cheapest": "condition_based"
+    },
+    {
+      "scenario": "downtime cost x0.25",
+      "run_to_failure": 3788,
+      "fixed_interval": 3301,
+      "condition_based": 2708,
+      "cheapest": "condition_based"
+    },
+    {
+      "scenario": "downtime cost x4",
+      "run_to_failure": 36254,
+      "fixed_interval": 29259,
+      "condition_based": 13896,
+      "cheapest": "condition_based"
+    },
+    {
+      "scenario": "unplanned stop 6 h instead of 16 h",
+      "run_to_failure": 4871,
+      "fixed_interval": 4683,
+      "condition_based": 3588,
+      "cheapest": "condition_based"
+    },
+    {
+      "scenario": "L10 life 2 000 h",
+      "run_to_failure": 41063,
+      "fixed_interval": 34032,
+      "condition_based": 16061,
+      "cheapest": "condition_based"
+    },
+    {
+      "scenario": "L10 life 30 000 h",
+      "run_to_failure": 2743,
+      "fixed_interval": 2272,
+      "condition_based": 2235,
+      "cheapest": "condition_based"
+    },
+    {
+      "scenario": "Weibull shape 1.1 (more scatter)",
+      "run_to_failure": 5573,
+      "fixed_interval": 5570,
+      "condition_based": 3253,
+      "cheapest": "condition_based"
+    },
+    {
+      "scenario": "Weibull shape 3 (wear-out)",
+      "run_to_failure": 21995,
+      "fixed_interval": 9778,
+      "condition_based": 9165,
+      "cheapest": "condition_based"
+    },
+    {
+      "scenario": "2 false alarms per year",
+      "run_to_failure": 10281,
+      "fixed_interval": 8518,
+      "condition_based": 5695,
+      "cheapest": "condition_based"
+    },
+    {
+      "scenario": "monitoring cost x5",
+      "run_to_failure": 10281,
+      "fixed_interval": 8518,
+      "condition_based": 8945,
+      "cheapest": "fixed_interval"
+    },
+    {
+      "scenario": "detection 50 %",
+      "run_to_failure": 10281,
+      "fixed_interval": 8518,
+      "condition_based": 7142,
+      "cheapest": "condition_based"
+    },
+    {
+      "scenario": "response time 48 h",
+      "run_to_failure": 10281,
+      "fixed_interval": 8518,
+      "condition_based": 6213,
+      "cheapest": "condition_based"
+    }
+  ]
+}

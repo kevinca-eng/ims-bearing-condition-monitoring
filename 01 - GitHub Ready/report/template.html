@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bearing fault detection | Kevin Christopher Arunkumar</title>
+<meta name="description" content="Explore NASA/IMS bearing vibration features, test the alarm rule and compare maintenance strategies.">
+<link rel="icon" href="data:,">
+<style>
+/* %%LICENSE%% */
+%%FONT%%
+%%STYLE%%
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <strong><svg width="35" height="28" viewBox="0 0 35 28" aria-hidden="true"><path d="M1 14h6l3-6 4 15 5-20 4 17 3-6h8" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linejoin="round"/></svg> Kevin Christopher Arunkumar</strong>
+  <nav><a href="#evidence">Alarm evidence</a><a href="#costs">Maintenance costs</a><a href="#methods">Methods</a></nav>
+</div></header>
+<main class="wrap">
+<section id="evidence">
+ <h1>Bearing fault detection</h1>
+ <p class="intro">How early did vibration signals flag damage? Explore four documented faults across three NASA/IMS bearing tests.</p>
+ <div id="tabs" role="group" aria-label="Select documented fault"></div>
+ <div class="ts-spotlight">
+  <div class="work">
+   <div id="reading" aria-live="polite"></div>
+   <div class="graphhead"><strong id="metric"></strong><span>Log scale · g</span></div>
+   <div id="graph"><svg id="plot" role="img"></svg><div id="tip" hidden></div></div>
+   <div class="legend"><span>Baseline</span><span>Envelope</span><span>Threshold</span><span>Alarm</span></div>
+   <label class="sr" for="probe">Inspect recording by snapshot</label>
+   <input type="range" min="0" step="1" id="probe">
+   <div class="sample"><output id="sample" for="probe"></output><button type="button" class="subtle" id="jump">Go to alarm</button></div>
+  </div>
+  <aside>
+   <div class="flex"><h2>Alarm rule</h2><button class="subtle" id="reset">Reset</button></div>
+   <p>Use the first 24 elapsed hours to estimate the baseline mean and standard deviation (σ).</p>
+   <div class="selects">
+    <label>Above mean<select id="sigma" aria-label="Standard deviations above mean"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option></select></label>
+    <label>Consecutive hits<select id="hits"><option>1</option><option selected>3</option><option>6</option></select></label>
+   </div>
+   <dl id="detail"></dl>
+   <p id="preset"></p>
+   <div class="verdict"><h3 id="interpret"></h3><p id="context"></p></div>
+  </aside>
+ </div>
+ <div class="pair">
+   <div><h2>Which housing triggered first?</h2><p id="localize"></p>
+   <p class="small">Original 5σ rule with three consecutive hits. Rows show each channel’s first alarm on the selected defect line.</p></div>
+   <div id="race"></div>
+ </div>
+</section>
+<section id="costs">
+ <h2 class="section-title">When does monitoring pay off?</h2>
+ <p class="intro">Move the response time to see how quickly the maintenance team would need to act. Costs are simulated for one bearing position per year.</p>
+ <div class="pair costgrid">
+  <div>
+   <div class="flex"><label for="response">Time to start work</label><output id="delay" for="response"></output></div>
+   <input id="response" type="range" min="0" max="90" value="24" step="2">
+   <div class="flex small"><span>0 h</span><button class="subtle" id="compare">Compare at 54 h</button><span>90 h</span></div>
+   <label for="choice">Warning time assumption</label>
+   <select id="choice"><option>Uniform between endpoints</option><option>Resample three observations</option></select>
+   <p id="basis"></p>
+  </div>
+  <div>
+   <div class="flex"><strong>Annual cost</strong><span class="small">Illustrative currency units</span></div>
+   <div id="bars"></div>
+   <p id="result" aria-live="polite"></p>
+  </div>
+ </div>
+ <p class="note" id="caveat"></p>
+</section>
+<section id="methods">
+ <h2 class="section-title">Evidence and limitations</h2>
+ <details open><summary>What the replay checks</summary><p id="audit"></p><p id="clock"></p>
+ <button class="ts-button" id="download" type="button">Download the alarm audit (CSV)</button></details>
+ <details><summary>How to read the vibration trace</summary>
+ <p>Each point is the strongest spectral amplitude within 2% of the expected defect frequency after a 2.5–5.5 kHz band-pass filter and Hilbert demodulation. BPFO and BPFI denote the outer and inner race pass frequencies. The roller indicator uses twice the spin frequency (2×BSF).</p>
+ <p>The archived analysis assumes 20,480 Hz. At 20,000 Hz the 236 Hz peak would be 230.5 Hz. There was no tachometer. The spectrum figures come from the supplied summaries. Only the alarm calculations were replayed here.</p>
+ <p>Test 2 informed the rule. Tests 1 and 3 use those settings. Changing the controls explores sensitivity and does not reclassify the faults. Case selection uses documented fault locations retrospectively. Time to the last retained snapshot is not remaining useful life.</p></details>
+ <details><summary>Cost assumptions and uncertainty</summary><p id="assumptions"></p>
+ <p>The life, response, lead-time distribution and financial inputs are scenarios. There are no independent plant cost observations here. The cost model uses the original reviewed warnings and stays fixed when you explore other vibration thresholds.</p></details>
+ <details><summary>Software license and data credits</summary>
+ <p>The MIT License covers the original dashboard code. It excludes the written analysis, figures, IMS data and derived results. The University of Cincinnati’s Center for Intelligent Maintenance Systems provided the bearing data through the NASA Ames Prognostics Data Repository. Figtree is distributed under the SIL Open Font License 1.1, included in this file.</p>
+ <pre style="white-space:pre-wrap;overflow-wrap:anywhere">%%CODE_LICENSE%%</pre></details>
+</section>
+<noscript>Enable JavaScript to inspect the recorded signals and modelled costs.</noscript>
+</main><footer class="wrap">NASA/IMS bearing dataset · University of Cincinnati · Offline analysis</footer>
+<script id="data" type="application/json">%%DATA%%</script>
+<script>%%SCRIPT%%</script>
+</body></html>

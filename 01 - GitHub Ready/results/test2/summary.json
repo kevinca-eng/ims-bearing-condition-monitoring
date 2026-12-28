@@ -1,0 +1,346 @@
+{
+  "test": 2,
+  "dataset": {
+    "snapshots_used": 982,
+    "snapshots_after_rig_stop_dropped": 2,
+    "start": "2004-02-12 10:32:39",
+    "end_of_test": "2004-02-19 06:02:39",
+    "running_hours": 163.5,
+    "wall_clock_hours": 163.5,
+    "baseline_snapshots": 145
+  },
+  "settings": {
+    "fs_hz": 20480.0,
+    "shaft_rpm_nominal": 2000.0,
+    "demod_band_hz": [
+      2500.0,
+      5500.0
+    ],
+    "baseline_hours": 24.0,
+    "alarm_k_sigma": 5.0,
+    "alarm_persistence_snapshots": 3
+  },
+  "theory_hz_at_nominal_speed": {
+    "BPFO": 236.4,
+    "BPFI": 296.9,
+    "2xBSF": 279.8,
+    "FTF": 14.8
+  },
+  "alarms_by_channel": {
+    "ch1_bearing1": {
+      "rms": {
+        "hour": 89.83,
+        "warning_hours": 73.7
+      },
+      "kurtosis": {
+        "hour": 116.83,
+        "warning_hours": 46.7
+      },
+      "crest_factor": {
+        "hour": null,
+        "warning_hours": null
+      },
+      "env_BPFO": {
+        "hour": 89.0,
+        "warning_hours": 74.5
+      },
+      "env_BPFI": {
+        "hour": 120.0,
+        "warning_hours": 43.5
+      },
+      "env_2xBSF": {
+        "hour": 160.0,
+        "warning_hours": 3.5
+      }
+    },
+    "ch2_bearing2": {
+      "rms": {
+        "hour": 139.67,
+        "warning_hours": 23.8
+      },
+      "kurtosis": {
+        "hour": null,
+        "warning_hours": null
+      },
+      "crest_factor": {
+        "hour": null,
+        "warning_hours": null
+      },
+      "env_BPFO": {
+        "hour": 117.5,
+        "warning_hours": 46.0
+      },
+      "env_BPFI": {
+        "hour": null,
+        "warning_hours": null
+      },
+      "env_2xBSF": {
+        "hour": null,
+        "warning_hours": null
+      }
+    },
+    "ch3_bearing3": {
+      "rms": {
+        "hour": 150.33,
+        "warning_hours": 13.2
+      },
+      "kurtosis": {
+        "hour": null,
+        "warning_hours": null
+      },
+      "crest_factor": {
+        "hour": null,
+        "warning_hours": null
+      },
+      "env_BPFO": {
+        "hour": null,
+        "warning_hours": null
+      },
+      "env_BPFI": {
+        "hour": null,
+        "warning_hours": null
+      },
+      "env_2xBSF": {
+        "hour": null,
+        "warning_hours": null
+      }
+    },
+    "ch4_bearing4": {
+      "rms": {
+        "hour": 117.0,
+        "warning_hours": 46.5
+      },
+      "kurtosis": {
+        "hour": 162.17,
+        "warning_hours": 1.3
+      },
+      "crest_factor": {
+        "hour": null,
+        "warning_hours": null
+      },
+      "env_BPFO": {
+        "hour": 117.0,
+        "warning_hours": 46.5
+      },
+      "env_BPFI": {
+        "hour": null,
+        "warning_hours": null
+      },
+      "env_2xBSF": {
+        "hour": null,
+        "warning_hours": null
+      }
+    }
+  },
+  "failures": {
+    "bearing1": {
+      "documented": "outer-race defect",
+      "expected_line": "BPFO",
+      "channel": 1,
+      "alarms": {
+        "rms": {
+          "threshold": 0.08333546834207366,
+          "hour": 89.83,
+          "warning_hours": 73.7,
+          "warning_hours_wall_clock": 73.7
+        },
+        "kurtosis": {
+          "threshold": 3.9972917494158215,
+          "hour": 116.83,
+          "warning_hours": 46.7,
+          "warning_hours_wall_clock": 46.7
+        },
+        "crest_factor": {
+          "threshold": 7.900218338204899,
+          "hour": null,
+          "warning_hours": null,
+          "warning_hours_wall_clock": null
+        },
+        "env_BPFO": {
+          "threshold": 0.007541751585647571,
+          "hour": 89.0,
+          "warning_hours": 74.5,
+          "warning_hours_wall_clock": 74.5
+        },
+        "env_BPFI": {
+          "threshold": 0.007342392879950274,
+          "hour": 120.0,
+          "warning_hours": 43.5,
+          "warning_hours_wall_clock": 43.5
+        },
+        "env_2xBSF": {
+          "threshold": 0.007018851770867815,
+          "hour": 160.0,
+          "warning_hours": 3.5,
+          "warning_hours_wall_clock": 3.5
+        }
+      },
+      "diagnosis_24h_after_alarm": {
+        "BPFO": {
+          "hz": 236.0,
+          "x_noise_floor": 18.5
+        },
+        "BPFI": {
+          "hz": 294.9,
+          "x_noise_floor": 1.1
+        },
+        "2xBSF": {
+          "hz": 280.2,
+          "x_noise_floor": 1.1
+        },
+        "FTF": {
+          "hz": 14.9,
+          "x_noise_floor": 2.1
+        }
+      },
+      "diagnosis_final_24h": {
+        "BPFO": {
+          "hz": 236.0,
+          "x_noise_floor": 43.5
+        },
+        "BPFI": {
+          "hz": 295.1,
+          "x_noise_floor": 2.7
+        },
+        "2xBSF": {
+          "hz": 280.5,
+          "x_noise_floor": 1.4
+        },
+        "FTF": {
+          "hz": 14.8,
+          "x_noise_floor": 1.9
+        }
+      },
+      "expected_line_growth_vs_baseline_x": 16.3,
+      "harmonics_x_noise_floor_24h_after_alarm": {
+        "1x": 18.5,
+        "2x": 11.3,
+        "3x": 6.6
+      },
+      "shaft_line_hz_measured": 33.74,
+      "measured_order_line_over_shaft": 6.995,
+      "sensitivity_warning_hours": [
+        {
+          "k_sigma": 3,
+          "persistence": 1,
+          "rms": 78.2,
+          "kurtosis": 55.7,
+          "crest_factor": 89.0,
+          "env_BPFO": 138.5
+        },
+        {
+          "k_sigma": 3,
+          "persistence": 3,
+          "rms": 74.5,
+          "kurtosis": 55.3,
+          "crest_factor": 1.7,
+          "env_BPFO": 74.5
+        },
+        {
+          "k_sigma": 3,
+          "persistence": 6,
+          "rms": 74.0,
+          "kurtosis": 49.2,
+          "crest_factor": null,
+          "env_BPFO": 74.0
+        },
+        {
+          "k_sigma": 4,
+          "persistence": 1,
+          "rms": 74.8,
+          "kurtosis": 55.7,
+          "crest_factor": 36.7,
+          "env_BPFO": 74.8
+        },
+        {
+          "k_sigma": 4,
+          "persistence": 3,
+          "rms": 74.5,
+          "kurtosis": 48.2,
+          "crest_factor": null,
+          "env_BPFO": 74.5
+        },
+        {
+          "k_sigma": 4,
+          "persistence": 6,
+          "rms": 74.0,
+          "kurtosis": 47.7,
+          "crest_factor": null,
+          "env_BPFO": 74.0
+        },
+        {
+          "k_sigma": 5,
+          "persistence": 1,
+          "rms": 74.7,
+          "kurtosis": 55.7,
+          "crest_factor": 1.7,
+          "env_BPFO": 74.8
+        },
+        {
+          "k_sigma": 5,
+          "persistence": 3,
+          "rms": 73.7,
+          "kurtosis": 46.7,
+          "crest_factor": null,
+          "env_BPFO": 74.5
+        },
+        {
+          "k_sigma": 5,
+          "persistence": 6,
+          "rms": 72.5,
+          "kurtosis": 46.2,
+          "crest_factor": null,
+          "env_BPFO": 74.0
+        },
+        {
+          "k_sigma": 6,
+          "persistence": 1,
+          "rms": 73.8,
+          "kurtosis": 47.8,
+          "crest_factor": 1.7,
+          "env_BPFO": 74.8
+        },
+        {
+          "k_sigma": 6,
+          "persistence": 3,
+          "rms": 72.3,
+          "kurtosis": 46.3,
+          "crest_factor": null,
+          "env_BPFO": 74.5
+        },
+        {
+          "k_sigma": 6,
+          "persistence": 6,
+          "rms": 71.8,
+          "kurtosis": 45.8,
+          "crest_factor": null,
+          "env_BPFO": 74.0
+        },
+        {
+          "k_sigma": 8,
+          "persistence": 1,
+          "rms": 72.7,
+          "kurtosis": 46.7,
+          "crest_factor": null,
+          "env_BPFO": 74.8
+        },
+        {
+          "k_sigma": 8,
+          "persistence": 3,
+          "rms": 71.8,
+          "kurtosis": 46.3,
+          "crest_factor": null,
+          "env_BPFO": 74.5
+        },
+        {
+          "k_sigma": 8,
+          "persistence": 6,
+          "rms": 67.8,
+          "kurtosis": 45.8,
+          "crest_factor": null,
+          "env_BPFO": 74.0
+        }
+      ]
+    }
+  }
+}

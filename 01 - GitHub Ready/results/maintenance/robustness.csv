@@ -1,0 +1,13 @@
+scenario,run_to_failure,fixed_interval,condition_based,cheapest
+base case,10281,8518,4945,condition_based
+downtime cost x0.25,3788,3301,2708,condition_based
+downtime cost x4,36254,29259,13896,condition_based
+unplanned stop 6 h instead of 16 h,4871,4683,3588,condition_based
+L10 life 2 000 h,41063,34032,16061,condition_based
+L10 life 30 000 h,2743,2272,2235,condition_based
+Weibull shape 1.1 (more scatter),5573,5570,3253,condition_based
+Weibull shape 3 (wear-out),21995,9778,9165,condition_based
+2 false alarms per year,10281,8518,5695,condition_based
+monitoring cost x5,10281,8518,8945,fixed_interval
+detection 50 %,10281,8518,7142,condition_based
+response time 48 h,10281,8518,6213,condition_based

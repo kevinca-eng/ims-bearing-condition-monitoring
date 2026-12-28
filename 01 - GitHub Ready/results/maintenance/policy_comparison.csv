@@ -1,0 +1,4 @@
+policy,cost_per_year,cost_per_year_se,downtime_h_per_year,availability,unplanned_stops_per_year,planned_stops_per_year,share_of_failures_prevented,mean_life_used_h,interval_h
+run_to_failure,10280.9,11.0667,4.32879,0.999506,0.27055,0,0,32362.5,
+fixed_interval,8517.99,16.2571,3.46587,0.999604,0.168858,0.38207,0.693503,15894.2,18289.8
+condition_based,4945.14,7.23135,1.49175,0.99983,0.0678604,0.202991,0.749455,32337,
