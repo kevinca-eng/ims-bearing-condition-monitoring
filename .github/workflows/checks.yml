@@ -1,0 +1,40 @@
+name: Check analysis and report
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.14"]
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Test the committed results
+        run: python -m pytest -q
+      - name: Recompute policy scenarios
+        run: python scripts/run_maintenance.py
+      - name: Rebuild the offline report and README chart
+        run: |
+          python scripts/build_report.py
+          python scripts/plot_warning.py
+      - name: Check the regenerated results
+        run: python -m pytest -q

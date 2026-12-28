@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+index.html linguist-generated=true
+results/**/*.csv linguist-generated=true
+report/font.css linguist-generated=true

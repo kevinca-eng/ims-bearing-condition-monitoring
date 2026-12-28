@@ -1,0 +1,37 @@
+# Only the data guide belongs in the repository.
+/data/*
+!/data/README.md
+/1st_test/
+/2nd_test/
+/3rd_test/
+/4th_test/
+/raw/
+/scratch/
+/build/
+/dist/
+*.rar
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# Python and local tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+.venv*/
+venv/
+.env
+.env.*
+*.log
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
