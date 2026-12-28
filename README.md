@@ -4,7 +4,7 @@
 
 How much time could a maintenance team have to act on a vibration alarm? In Test 2, the outer-race signal on bearing 1 triggered an alarm at **89.0 running hours**. The last usable recording came at 163.5 hours. That left **74.5 hours of observed warning**.
 
-[Engineering analysis](docs/analysis.md) · [Alarm results](results/alarm_audit.csv) · [Run the project](docs/reproduce.md) · [Dataset](data/README.md)
+**[Open the interactive dashboard](https://kevinchristopher.eu/ims/)** · [Engineering analysis](docs/analysis.md) · [Alarm results](results/alarm_audit.csv) · [Run the project](docs/reproduce.md) · [Dataset](data/README.md)
 
 ![Test 2 bearing 1. The vibration signal crosses the threshold at about 89 hours and stays elevated until the last usable reading at 163.5 hours.](docs/test2-warning.png)
 
@@ -12,7 +12,9 @@ The 74.5 hours come from looking back at a completed test. At the time of the al
 
 ## Explore the interactive report
 
-Download [index.html](index.html) with the **Download raw file** button and open the saved file in your browser. The charts, data and controls work offline in that single file. You can also extract the repository ZIP and open `index.html`.
+Use the [live dashboard](https://kevinchristopher.eu/ims/) to compare the three tests and change the maintenance response time directly in your browser.
+
+For offline use, download [index.html](index.html) with the **Download raw file** button and open the saved file in your browser. The charts, data and controls work offline in that single file.
 
 - **Can the alarm locate the fault?** Select Test 3. Bearings 3 and 4 trigger at the same time, although the documented fault is on bearing 3. Vibration travels through their shared shaft.
 - **Would there be enough time to intervene?** Choose **Compare at 54 h** and switch the warning time assumption. The cheaper maintenance policy changes.
